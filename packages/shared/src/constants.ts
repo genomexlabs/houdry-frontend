@@ -3,12 +3,12 @@ export const COMPANY = {
   SHORT_NAME: "Houdry",
   MARKETING_URL: "https://houdry.example.com",
   DOCS_URL: "https://houdry.example.com/docs",
-  GITHUB_URL: "https://github.com/houdry-genomex/",
-  GITHUB_REPO: "houdry-genomex/houdry-agent",
-  GITHUB_FABRIC_REPO: "houdry-genomex/houdry",
-  GITHUB_AGENT_REPO: "houdry-genomex/houdry-agent",
-  GITHUB_FABRIC_URL: "https://github.com/houdry-genomex/houdry",
-  GITHUB_AGENT_URL: "https://github.com/houdry-genomex/houdry-agent",
+  GITHUB_URL: "https://github.com/genomexlabs/",
+  GITHUB_REPO: "genomexlabs/houdry-agent",
+  GITHUB_FABRIC_REPO: "genomexlabs/houdry",
+  GITHUB_AGENT_REPO: "genomexlabs/houdry-agent",
+  GITHUB_FABRIC_URL: "https://github.com/genomexlabs/houdry",
+  GITHUB_AGENT_URL: "https://github.com/genomexlabs/houdry-agent",
   STATUS_URL: "https://houdry.example.com/status",
   TRUST_URL: "https://houdry.example.com",
   MAIL_TO: "mailto:team@houdry.example.com",
@@ -17,9 +17,9 @@ export const COMPANY = {
   LINKEDIN_URL: "https://www.linkedin.com/company/agent-orchestrator/",
   DISCORD_URL: "https://discord.com/invite/UZv7JjxbwG",
   FOUNDERS_EMAIL: "team@houdry.example.com",
-  REPORT_ISSUE_URL: "https://github.com/houdry-genomex/houdry-agent/issues/new",
+  REPORT_ISSUE_URL: "https://github.com/genomexlabs/houdry-agent/issues/new",
   LICENSE: "MIT",
-  LICENSE_URL: "https://github.com/houdry-genomex/houdry-agent/blob/main/LICENSE",
+  LICENSE_URL: "https://github.com/genomexlabs/houdry-agent/blob/main/LICENSE",
 } as const;
 
 export const THEME_STORAGE_KEY = "ao-theme";
@@ -34,22 +34,22 @@ export const PLATFORMS = {
 } as const;
 
 export const GITHUB_STARS_URL =
-  "https://api.github.com/repos/houdry-genomex/houdry";
+  "https://api.github.com/repos/genomexlabs/houdry";
 
 const FABRIC_LATEST =
-  "https://github.com/houdry-genomex/houdry/releases/latest/download";
+  "https://github.com/genomexlabs/houdry/releases/latest/download";
 
 export const FABRIC_RELEASES_URL =
-  "https://github.com/houdry-genomex/houdry/releases/latest";
+  "https://github.com/genomexlabs/houdry/releases/latest";
 export const AGENT_RELEASES_URL =
-  "https://github.com/houdry-genomex/houdry-agent/releases/latest";
+  "https://github.com/genomexlabs/houdry-agent/releases/latest";
 
 export const FABRIC_INSTALL_SH = `${FABRIC_LATEST}/install.sh`;
 export const FABRIC_INSTALL_PS1 = `${FABRIC_LATEST}/install.ps1`;
 export const FABRIC_INSTALL_UNIX = `curl -fsSL ${FABRIC_INSTALL_SH} | sh`;
 export const FABRIC_INSTALL_WINDOWS = `irm ${FABRIC_INSTALL_PS1} | iex`;
 export const AGENT_INSTALL_UNIX =
-  "curl -fsSL https://raw.githubusercontent.com/houdry-genomex/houdry-agent/main/scripts/install.sh | bash";
+  "curl -fsSL https://raw.githubusercontent.com/genomexlabs/houdry-agent/main/scripts/install.sh | bash";
 
 export const DOWNLOAD_URL_MAC_ARM64 = `${FABRIC_LATEST}/houdry-darwin-arm64`;
 export const DOWNLOAD_URL_MAC_X64 = `${FABRIC_LATEST}/houdry-darwin-amd64`;

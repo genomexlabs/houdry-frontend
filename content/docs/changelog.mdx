@@ -3,19 +3,28 @@ title: Changelog
 description: Fabric and Agent releases on GitHub.
 ---
 
+## Latest: Houdry Agent v0.21.0
+
+- Full upstream Hermes Agent sync (`73,743` commits merged cleanly).
+- Frictioneer dark UI (`obsidian-cobalt` default + 4 themes), dithered backdrop, and updated Chat UI.
+- Connected Devices (`/devices`) view with Windows/macOS/Linux computer illustrations and one-command `npx houdry-join`.
+- `gpt-oss:120b` (OpenAI 120B) listed at the top alongside local Ollama models; refinery-aware model routing + VRAM headroom scoring.
+- Minimal onboarding installer (`chromium`, `cua-driver`, `setup`, and `products` skipped) + floating feather/wing splash screen.
+- Release: [genomexlabs/houdry-agent v0.21.0](https://github.com/genomexlabs/houdry-agent/releases/tag/v0.21.0)
+
 Houdry ships two release lines. Read both when you upgrade.
 
-- **Fabric** (GPU CLI): [houdry-genomex/houdry releases](https://github.com/houdry-genomex/houdry/releases)
-- **Agent** (desktop): [houdry-genomex/houdry-agent releases](https://github.com/houdry-genomex/houdry-agent/releases)
+- **Fabric** (GPU CLI): [genomexlabs/houdry releases](https://github.com/genomexlabs/houdry/releases)
+- **Agent** (desktop): [genomexlabs/houdry-agent releases](https://github.com/genomexlabs/houdry-agent/releases)
 
 Installers always follow `…/releases/latest/download/…` so a new tag is what [Installation](/docs/installation) picks up.
 
 ```bash
 # Fabric
-curl -fsSL https://github.com/houdry-genomex/houdry/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/genomexlabs/houdry/releases/latest/download/install.sh | sh
 
 # Agent (Linux / macOS)
-curl -fsSL https://raw.githubusercontent.com/houdry-genomex/houdry-agent/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/genomexlabs/houdry-agent/main/scripts/install.sh | bash
 ```
 
 Windows Fabric: `install.ps1` from the same Fabric release. Windows Agent: the `Houdry-Agent-*-win-x64.exe` asset on the Agent release.
