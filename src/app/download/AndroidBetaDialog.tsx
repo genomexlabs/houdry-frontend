@@ -89,7 +89,7 @@ export function AndroidBetaDialog() {
                 id="android-beta-dialog-title"
                 className="pr-8 text-xl font-semibold text-foreground"
               >
-                Get AO Mobile on Android
+                Get Houdry on Android
               </h2>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 Three steps, about a minute. The closed beta is free.

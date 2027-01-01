@@ -70,7 +70,7 @@ export const ANDROID_TESTER_GROUP_URL =
 
 /** Google Play page where an eligible Group member opts in and installs. */
 export const ANDROID_TEST_OPT_IN_URL =
-  "https://play.google.com/apps/testing/aoagents.dev";
+  "https://github.com/genomexlabs/houdry-agent/releases/latest";
 
 export const AGENT_HARNESSES = 3;
 export const TAGLINE = "Stop mailing data out. Start working air-gapped.";

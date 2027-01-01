@@ -58,11 +58,7 @@ export function OrganizationJsonLd() {
 			addressRegion: "CA",
 			addressCountry: "US",
 		},
-		sameAs: [
-			COMPANY.GITHUB_URL,
-			COMPANY.X_URL,
-			COMPANY.LINKEDIN_URL,
-		],
+		sameAs: [COMPANY.GITHUB_URL, COMPANY.GITHUB_FABRIC_URL, COMPANY.GITHUB_AGENT_URL],
 	};
 
 	return <JsonLdScript schema={schema} />;

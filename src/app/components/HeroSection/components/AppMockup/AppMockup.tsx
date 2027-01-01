@@ -50,7 +50,7 @@ interface TrackItem {
 	summary: string;
 }
 
-const repoName = "Untrivial-ai/agent-orchestrator";
+const repoName = "genomexlabs/houdry-agent";
 const repoAvatar = "https://github.com/Untrivial-ai.png?size=64";
 
 const previewTokenStyle = {
@@ -268,7 +268,7 @@ const columns = [
 		count: 3,
 		cards: [
 			{
-				title: "Ship AO logo in top navigation",
+				title: "Ship Houdry logo in top navigation",
 				branch: "landing/topbar-ao-logo",
 				agent: previewAgents.claude.agent,
 				icon: previewAgents.claude.icon,
@@ -298,7 +298,7 @@ const projectItems: TrackItem[] = [
 	{
 		id: "landing",
 		label: "smooth card",
-		summary: "Refresh the hero board, topbar, and landing sections without losing the AO product language.",
+		summary: "Refresh the hero board, topbar, and landing sections for Houdry.",
 	},
 	{
 		id: "deploy",
@@ -1251,7 +1251,7 @@ function sidebarSessionLabel(card: PreviewCard): string {
 		"Wire hero mockup progression delays": "progression timing",
 		"Verify preview environment variables": "preview env",
 		"Preload GitHub stars before hydration": "preload stars",
-		"Ship AO logo in top navigation": "ao logo",
+		"Ship Houdry logo in top navigation": "houdry logo",
 		"Choose production region failover": "region failover",
 		"Cache workspace dependencies in builds": "workspace cache",
 		"Repair mobile overflow on landing preview": "mobile overflow",
@@ -1395,7 +1395,7 @@ function Sidebar({ cards }: { cards: PreviewCard[] }) {
 				<div className="relative z-20 mb-px shrink-0">
 					<div className="relative flex h-8 w-full items-center gap-2 rounded-lg bg-[var(--preview-sidebar-accent)] px-2.5 pr-[84px] text-left text-[12px] font-medium text-[var(--preview-foreground)]">
 						<FolderOpenIcon className="h-3.5 w-3.5 shrink-0" />
-						<span className="min-w-0 flex-1 truncate">agent-orchestrator</span>
+						<span className="min-w-0 flex-1 truncate">houdry-agent</span>
 					</div>
 					<div className="absolute inset-y-0 right-1.5 z-30 flex items-center gap-px">
 						<ProjectActionIcon>
@@ -1462,7 +1462,7 @@ function BoardChrome({ viewMode }: { viewMode: ViewMode }) {
 	return (
 		<div className="flex h-10 shrink-0 items-center gap-2 border-b border-[var(--preview-border-strong)] px-4">
 			<div className="min-w-0 truncate text-[16px] font-semibold tracking-tight leading-none text-[var(--preview-foreground)]">
-				{viewMode === "orchestrator" ? "Orchestrator" : "agent-orchestrator"}
+				{viewMode === "orchestrator" ? "Agent" : "houdry-agent"}
 			</div>
 			<div className="min-w-0 flex-1" />
 				<span
@@ -1838,7 +1838,7 @@ function OrchestratorView({
 				</div>
 
 				<div className="mt-4 min-h-0 flex-1 rounded-[10px] border border-[var(--preview-border)] bg-[var(--preview-card)] p-4 font-mono text-[11px] leading-5 text-[var(--preview-muted-foreground)]">
-					<div className="text-[var(--preview-muted-foreground)]">ao orchestrator</div>
+					<div className="text-[var(--preview-muted-foreground)]">Houdry Agent</div>
 					<div className="mt-3 text-[var(--preview-foreground)]">
 						<span className="text-[#60a5fa]">track</span> {selectedTrack.id}
 					</div>

@@ -14,6 +14,7 @@ import {
 } from "@/lib/releases";
 import { Tab, Tabs } from "./DocsTabs";
 import { ArchitectureSplit, ProductRoles, RequestFlow } from "./DocsDiagrams";
+import { DocsCodeBlock } from "./DocsCodeBlock";
 
 // Text of a heading's children, so ids match the TOC's slugify(headingText).
 function textOf(node: ReactNode): string {
@@ -77,10 +78,18 @@ const CALLOUT_TONE: Record<string, string> = {
 };
 
 export function Callout({ type = "info", title, children }: { type?: string; title?: ReactNode; children: ReactNode }) {
+  const tone =
+    type === "warn" || type === "warning" || type === "error"
+      ? "border-[#d25611]/50"
+      : "border-[#d25611]/35";
   return (
-    <div className={`my-6 rounded-xl border px-4 py-3 ${CALLOUT_TONE[type] ?? CALLOUT_TONE.info}`}>
-      {title && <div className="mb-1 text-sm font-semibold text-foreground">{title}</div>}
-      <div className="text-sm text-muted-foreground [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">{children}</div>
+    <div className={`my-6 rounded-xl border bg-[#121210] px-4 py-3.5 ${tone} ${CALLOUT_TONE[type] ? "" : ""}`}>
+      {title && (
+        <div className="mb-1 font-mono text-[11px] tracking-[0.12em] text-[#d25611] uppercase">
+          {title}
+        </div>
+      )}
+      <div className="text-sm leading-6 text-muted-foreground [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">{children}</div>
     </div>
   );
 }
@@ -102,14 +111,24 @@ export function Accordion({ title, children }: { title: ReactNode; children: Rea
 
 export function Steps({ children }: { children: ReactNode }) {
   return (
-    <div className="my-6 ml-3 border-l border-border/80 pl-6 [counter-reset:step] [&>*]:relative [&>*]:mb-6 [&>*]:before:absolute [&>*]:before:-left-[2.1rem] [&>*]:before:grid [&>*]:before:size-6 [&>*]:before:place-items-center [&>*]:before:rounded-full [&>*]:before:border [&>*]:before:border-border [&>*]:before:bg-background [&>*]:before:text-xs [&>*]:before:text-muted-foreground [&>*]:before:[counter-increment:step] [&>*]:before:[content:counter(step)]">
+    <div className="my-6 space-y-3 [counter-reset:step]">
       {children}
     </div>
   );
 }
 
 export function Step({ children }: { children: ReactNode }) {
-  return <div className="[&>*:first-child]:mt-0">{children}</div>;
+  return (
+    <div className="flex items-start gap-3 rounded-xl border border-border bg-[#121210] px-4 py-4 [counter-increment:step]">
+      <span
+        aria-hidden="true"
+        className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-md bg-[#d25611] font-mono text-xs font-medium text-white before:content-[counter(step)]"
+      />
+      <div className="docs-step min-w-0 flex-1">
+        {children}
+      </div>
+    </div>
+  );
 }
 
 export function Cards({ children }: { children: ReactNode }) {
@@ -129,12 +148,12 @@ export function Card({
 }) {
   const body = (
     <>
-      <div className="text-sm font-semibold text-foreground">{title}</div>
-      <div className="mt-1 text-sm text-muted-foreground">{description ?? children}</div>
+      <div className="text-[0.95rem] font-semibold tracking-tight text-foreground">{title}</div>
+      <div className="mt-1.5 text-sm leading-6 text-muted-foreground">{description ?? children}</div>
     </>
   );
   const cls =
-    "block rounded-xl border border-border bg-muted/30 p-4 no-underline transition-colors hover:bg-muted/45";
+    "block rounded-xl border border-border bg-[#121210] p-4 no-underline transition-colors hover:border-[#d25611]/40 hover:bg-[#171714]";
   return href ? (
     <Link href={href} className={cls}>
       {body}
@@ -229,7 +248,7 @@ export function PlatformSupport({
   );
 }
 
-const RELEASES_URL = "https://github.com/houdry-genomex/houdry/releases";
+const RELEASES_URL = "https://github.com/genomexlabs/houdry/releases";
 const CHANNELS = ["Stable", "Nightly"] as const;
 
 export async function InstallDownloads() {
@@ -356,4 +375,5 @@ export const docsMdxComponents = {
   ArchitectureSplit,
   RequestFlow,
   ProductRoles,
+  pre: DocsCodeBlock,
 };

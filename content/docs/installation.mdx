@@ -1,137 +1,126 @@
 ---
 title: Installation
-description: Install Houdry Fabric on GPU workstations and Houdry Agent on the desk.
+description: Install Fabric on the GPU workstation and Agent on the desk.
 ---
 
-You install **two things**, usually on **two machines**.
+Install Fabric where the GPU is. Install Agent where people work. One machine can do both.
 
 <ProductRoles />
 
-One machine can be both (a workstation that also has a keyboard). Same commands. Agent then uses `https://127.0.0.1:8080/v1`.
+If both run on one workstation, Agent uses `https://127.0.0.1:8080/v1`.
 
-<InstallDownloads />
+## 1. Install Fabric
 
-## 1. GPU workstation: Houdry Fabric
+The installer puts `houdry` in `~/.houdry/bin`.
 
-This repo is [houdry-genomex/houdry](https://github.com/houdry-genomex/houdry). The installer puts the `houdry` binary in `~/.houdry/bin`.
-
-Linux / macOS:
+<Tabs items={["Linux / macOS", "Windows"]}>
+<Tab value="Linux / macOS">
 
 ```bash
-curl -fsSL https://github.com/houdry-genomex/houdry/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/genomexlabs/houdry/releases/latest/download/install.sh | sh
 export PATH="$HOME/.houdry/bin:$PATH"
 houdry version
 houdry gpu detect
 ```
 
-Windows PowerShell:
+</Tab>
+<Tab value="Windows">
 
 ```powershell
-irm https://github.com/houdry-genomex/houdry/releases/latest/download/install.ps1 | iex
+irm https://github.com/genomexlabs/houdry/releases/latest/download/install.ps1 | iex
 & "$HOME\.houdry\bin\houdry.exe" version
 & "$HOME\.houdry\bin\houdry.exe" gpu detect
 ```
 
-Put `~/.houdry/bin` (Windows: `$HOME\.houdry\bin`) on `PATH` so later terminals can run `houdry` without the full path.
+</Tab>
+</Tabs>
 
-Binaries also ship on the [Fabric releases](https://github.com/houdry-genomex/houdry/releases/latest) page (`houdry-linux-amd64`, `houdry-windows-amd64.exe`, and so on). Prefer the install script unless you need a specific architecture.
+Add that folder to `PATH` so later terminals can run `houdry`. Binaries are also on [Fabric releases](https://github.com/genomexlabs/houdry/releases/latest).
 
-`houdry serve` listens on `0.0.0.0:8080` unless you pass `--listen`. That listener is **HTTPS**. There is no HTTP on the control-plane port.
+## 2. Install Ollama and pull a model
 
-## 2. Models: Ollama on the GPU host
-
-Fabric’s working runtime is **Ollama**. Without it, chat has nowhere to run.
-
-1. Install Ollama from [ollama.com](https://ollama.com).
-2. Pull at least one chat model, for example:
+Fabric runs models through Ollama. Install it from [ollama.com](https://ollama.com), then:
 
 ```bash
 ollama pull llama3.2
 ```
 
-For drawings / scanned PDFs, also pull a vision model your catalog expects (for example `qwen2.5vl`). Leave Ollama running.
+For drawings and scans, also pull a vision model such as `qwen2.5vl`. Leave Ollama running.
 
-A workstation with **no discrete GPU** can still run `houdry serve` as the control plane. Another box then registers as compute. With no READY GPU node, `/v1` can still talk to Ollama on the serve host.
+A machine with no discrete GPU can still run `houdry serve`. Another machine then registers as the GPU worker.
 
 ## 3. Start the fabric
 
-Two terminals is the usual setup. Leave both running.
+Use two terminals. Leave both running.
 
 ```bash
-# Terminal 1: control plane (any machine on the Wi-Fi; GPU not required)
 houdry serve --listen 0.0.0.0:8080
 ```
 
-On first `serve`, Fabric writes a local CA at `~/.houdry/server/pki/root_ca.crt`. Browsers, curl, and Agent must trust that file. Dashboard: `https://127.0.0.1:8080/`.
+This listener is HTTPS. The dashboard is `https://127.0.0.1:8080/`. The first start writes a local certificate authority at `~/.houdry/server/pki/root_ca.crt`.
 
 ```bash
-# Terminal 2: this GPU workstation
 houdry gpu detect
 houdry gpu register
 ```
 
-`gpu register` is the same process as `houdry node join`. It finds `houdry serve` on the same Wi-Fi, stays READY, and takes work from Houdry Agent. Extra workstations only need detect + register. They do not start a second `serve`.
+`houdry gpu register` is the same process as `houdry node join`. It finds the control plane on the LAN and stays READY. Extra GPU machines only run detect and register. They do not start a second `serve`.
 
-Do **not** use `houdry gpu join`. That is a one-shot inventory snapshot and does not run jobs.
+`houdry gpu join` only posts an inventory snapshot. It does not run jobs.
 
 <Callout type="info" title="First GPU join">
-	On the serve machine run `houdry node enroll create`. It prints a one-time `HDRY_…` token (10 minutes, one use). Use that on the GPU host when register enrolls. Do not pass it as `--token`. `--token` on `serve` is the optional API key for chat, not enrollment.
+	On the serve machine, run `houdry node enroll create`. It prints a one-time `HDRY_` token. Use that token when the GPU host enrolls. Do not pass it as `--token`. The `--token` flag on `serve` is an optional chat key.
 </Callout>
 
-If discovery fails (guest Wi-Fi):
+If Wi-Fi discovery fails:
 
 ```bash
-houdry gpu register --server https://127.0.0.1:8080
+houdry gpu register --server https://HOST:8080
 ```
 
-Set `HOUDRY_SERVER` (and optional `HOUDRY_TOKEN`) so later CLI commands do not need `--server` every time. Config lives in `~/.houdry` (`HOUDRY_HOME` overrides the directory).
+## 4. Install Agent
 
-## 4. Desk: Houdry Agent
-
-This repo is [houdry-genomex/houdry-agent](https://github.com/houdry-genomex/houdry-agent). It is the desktop app, not the `houdry` CLI.
-
-Linux / macOS:
+<Tabs items={["Linux / macOS", "Windows"]}>
+<Tab value="Linux / macOS">
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/houdry-genomex/houdry-agent/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/genomexlabs/houdry-agent/main/scripts/install.sh | bash
 ```
 
-Windows: download `Houdry-Agent-*-win-x64.exe` from [Agent releases](https://github.com/houdry-genomex/houdry-agent/releases/latest).
+</Tab>
+<Tab value="Windows">
+
+Download the Windows installer from [Agent releases](https://github.com/genomexlabs/houdry-agent/releases/latest).
+
+</Tab>
+</Tabs>
 
 On first run:
 
-1. Choose **Houdry server URL** (not a public OpenAI / Azure endpoint).
-2. Same machine as Fabric: `https://127.0.0.1:8080/v1`.
-3. Another machine on the LAN: `https://HOST:8080/v1`. The `/v1` suffix is required.
-4. Model: `auto` (the fabric router picks the GPU and the model).
-5. Optional API key: `houdry` (use this if you passed `--token` to `serve`).
+1. Choose **Houdry server URL**.
+2. Same machine: `https://127.0.0.1:8080/v1`.
+3. Another machine: `https://HOST:8080/v1`. Keep the `/v1` suffix.
+4. Leave the model as `auto`.
+5. If `serve` was started with `--token`, use that value as the API key. Otherwise `houdry` is fine.
 
-If one control plane is visible on Wi-Fi, Agent can fill the URL. It looks for `/.well-known/houdry.json` on ports **18080**, **8090**, and **8080**. Confirm with **Connect**. If you started serve with `--listen` on another port, paste that port.
+If TLS fails, trust `root_ca.crt` from the serve host.
 
-Trust the Fabric CA on the desk if TLS fails: copy `~/.houdry/server/pki/root_ca.crt` from the serve host.
+Agent data lives in `~/.houdry-agent` on Linux and macOS, and in `%LOCALAPPDATA%\houdry-agent` on Windows.
 
-Agent data:
-
-- Linux / macOS: `~/.houdry-agent`
-- Windows: `%LOCALAPPDATA%\houdry-agent`
-
-## Check that it worked
-
-On the GPU / ops machine:
+## Check the install
 
 ```bash
 houdry version
-houdry gpu detect
 houdry discover
 houdry node list --server https://127.0.0.1:8080
 ```
 
-`discover` should list the control plane. Open Agent and send “Say hello.” If chat fails, see [Troubleshooting](/docs/troubleshooting).
+`discover` should list the control plane. In Agent, send `Say hello.` If that fails, open [Troubleshooting](/docs/troubleshooting).
 
 ## Next
 
 <Cards>
-	<Card title="Quickstart" description="Knowledge, first real task." href="/docs/quickstart" />
-	<Card title="Houdry Agent" description="Sessions, knowledge, and chat." href="/docs/dashboard" />
-	<Card title="CLI" description="houdry serve, register, route." href="/docs/cli" />
+	<Card title="Quickstart" description="First real task after install." href="/docs/quickstart" />
+	<Card title="Houdry Agent" description="Sessions, Knowledge, and chat." href="/docs/dashboard" />
+	<Card title="CLI" description="serve, register, route, and jobs." href="/docs/cli" />
 </Cards>

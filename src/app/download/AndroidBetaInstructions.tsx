@@ -18,7 +18,7 @@ const STEPS = [
     action: "Open the testing invite",
   },
   {
-    title: "Install AO Mobile",
+    title: "Install Houdry",
     body: "After opting in, use the Google Play link on that page to install the app.",
   },
 ] as const;

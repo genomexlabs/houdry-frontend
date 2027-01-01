@@ -70,7 +70,7 @@ export function Footer() {
               links={[
                 { href: `${COMPANY.DOCS_URL}/`, label: "Overview", external: true },
                 { href: `${COMPANY.DOCS_URL}/architecture/`, label: "Architecture", external: true },
-                { href: `${COMPANY.DOCS_URL}/plugins/`, label: "Plugins", external: true },
+                { href: `${COMPANY.DOCS_URL}/cli/`, label: "CLI", external: true },
                 { href: FABRIC_RELEASES_URL, label: "Fabric releases", external: true },
                 { href: AGENT_RELEASES_URL, label: "Agent releases", external: true },
               ]}
@@ -81,9 +81,8 @@ export function Footer() {
                 title="Community"
                 links={[
                   { href: COMPANY.GITHUB_URL, label: "GitHub", external: true },
-                  { href: COMPANY.DISCORD_URL, label: "Discord", external: true },
-                  { href: COMPANY.LINKEDIN_URL, label: "LinkedIn", external: true },
-                  { href: COMPANY.X_URL, label: "X", external: true },
+                  { href: COMPANY.GITHUB_FABRIC_URL, label: "Fabric repo", external: true },
+                  { href: COMPANY.GITHUB_AGENT_URL, label: "Agent repo", external: true },
                 ]}
               />
             </div>

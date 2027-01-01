@@ -1,44 +1,39 @@
 ---
 title: What Houdry is
-description: Private GPU fabric plus a desktop agent. Work stays on your network.
+description: Two installs. Fabric runs the models. Agent is the app on the desk.
 ---
 
-Houdry is two products. They are not the same install.
+Houdry is two products. Install them on different machines unless one workstation is doing both jobs.
 
 <ProductRoles />
 
-**Houdry Fabric** is the `houdry` CLI. It owns the GPUs, the model catalog, and inference. **Houdry Agent** is the desktop app. It owns the people, the files, and the tools. There is no cloud LLM API in the path.
+**Houdry Fabric** is the `houdry` command-line tool. It finds GPUs, serves `https://HOST:8080`, and runs local models through Ollama.
 
-<Callout type="info" title="If you only remember one thing">
-	Install Fabric on the machine with the GPU. Install Agent on the desk. Point Agent at `https://HOST:8080/v1`. Do not put Fabric on every laptop.
-</Callout>
-
-## Which page should I open?
-
-- **Ops / GPU owner** → [Installation](/docs/installation), then leave `houdry serve` and `houdry gpu register` running.
-- **Everyone else on the desk** → [Installation](/docs/installation) (Agent only), then [Houdry Agent](/docs/dashboard).
-- **First time, both machines in front of you** → [Quickstart](/docs/quickstart).
-- **How the pieces connect** → [Architecture](/docs/architecture).
-- **Chat failed** → [Troubleshooting](/docs/troubleshooting).
-
-## How they connect
+**Houdry Agent** is the desktop app. People chat there, keep SOPs in Knowledge, and point the app at the fabric URL.
 
 <ArchitectureSplit />
 
-People never talk to the GPU process. They talk to Agent. Agent talks to Fabric over `POST /v1/chat/completions`. Fabric picks a model on a READY GPU.
+## Start here
 
-## What you can do once it is connected
+| You are | Open |
+| --- | --- |
+| Setting up the GPU machine | [Installation](/docs/installation) |
+| Using the app on a laptop | [Installation](/docs/installation), Agent section only |
+| Doing both for the first time | [Quickstart](/docs/quickstart) |
+| Checking why chat failed | [Troubleshooting](/docs/troubleshooting) |
 
-- Ask questions against SOPs, inspection reports, and manuals that stay on this computer.
-- Draft approval notes and registers from files that never leave the premises.
-- Send drawings / scans. Fabric routes vision work to a vision-capable local model when one is loaded.
-- Add another GPU workstation with `houdry gpu register`. Agent does not need a reinstall.
+## After it is connected
+
+- Ask questions against SOPs and inspection reports stored on the desk machine.
+- Draft notes from those files. The model runs on the plant LAN.
+- Send a drawing or scan. Fabric uses a vision model when one is loaded.
+- Add another GPU with `houdry gpu register`. Agent does not need a reinstall.
 
 ## Next
 
 <Cards>
 	<Card title="Installation" description="Fabric on the GPU. Agent on the desk." href="/docs/installation" />
 	<Card title="Quickstart" description="Serve, register, connect, first chat." href="/docs/quickstart" />
-	<Card title="Houdry Agent" description="Sessions, knowledge, and the desktop app." href="/docs/dashboard" />
+	<Card title="Houdry Agent" description="Sessions, Knowledge, and the desktop app." href="/docs/dashboard" />
 	<Card title="Architecture" description="Control plane, GPU nodes, and Agent." href="/docs/architecture" />
 </Cards>

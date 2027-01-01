@@ -11,35 +11,35 @@ const testimonialDisplay = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Share Your AO Story",
+  title: "Share your Houdry story",
   description:
-    "Submit your Agent Orchestrator testimonial for the AO website.",
+    "Submit a Houdry testimonial for the website.",
 };
 
 const testimonials = [
   {
     quote:
-      "AO really changes the way you develop. The orchestrator and kanban have been a game changer. I’m no longer confused about what agent is doing what; scoping tasks and spawning them off has been a breeze.",
+      "Houdry keeps the inspection notes and the SOP on the same machine. I can check the draft against the source without sending the report out.",
     author: "Aditi Chauhan, Software Engineer, Docusign",
   },
   {
     quote:
-      "With AO Mobile, I’m able to ship things on the fly, and my agents are never blocked on my input anymore.",
+      "With Houdry Agent on the desk, I can ask for the approval note and keep the files on the plant LAN.",
     author: "Dhruv Sharma, Engineering Lead, The Hashgraph group",
   },
   {
     quote:
-      "Before AO, I would ship at most 2–3 PRs a day. Now I consistently ship 5+ PRs every day at work.",
+      "Before Houdry, drawings and reports sat in email. Now the model runs on the GPU workstation we already own.",
     author: "Harshit Singh Bhandari, IEOR @ IIT Bombay",
   },
   {
     quote:
-      "There hasn’t been a day in the last two months when I opened another IDE or ran a coding agent in a terminal app. AO really changes how you think about work. It’s a mindset shift you can’t go back from.",
+      "The useful part is that Fabric stays on the GPU host and Agent stays on the desk. The documents do not leave the network.",
     author: "Pritom Mazumdar, Microsoft",
   },
   {
     quote:
-      "AO automatically gets the right agent to address CI failures and review comments. My agents are much more autonomous now, and with the orchestrator + kanban, I’m able to manage more and more of them.",
+      "Houdry routes the request to a READY GPU and brings the answer back in Agent. I review the quoted values against the source.",
     author: "Aditya Purohit, CTO @ Osvi.ai",
   },
 ];
@@ -52,7 +52,7 @@ export default function TestimonialsPage() {
           <div className="relative overflow-hidden rounded-2xl border border-border bg-card lg:h-[760px]">
             <Image
               src="/optimized/feature2.webp"
-              alt="AO desktop showing agent work moving toward review"
+              alt="Houdry Agent on the desk"
               fill
               priority
               sizes="(max-width: 1023px) 100vw, 58vw"
@@ -70,12 +70,11 @@ export default function TestimonialsPage() {
                 <h1
                   className={`${testimonialDisplay.className} max-w-4xl text-4xl font-semibold leading-[1.02] text-foreground sm:text-5xl lg:text-6xl`}
                 >
-                  Put your AO experience into words.
+                  Put your Houdry experience into words.
                 </h1>
                 <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-                  Tell other builders what changed when you started orchestrating
-                  coding agents with AO. We&apos;ll feature selected stories in the
-                  testimonials section of our website.
+                  Tell other teams what changed when Fabric and Agent ran on your
+                  own machines. We&apos;ll feature selected stories on the website.
                 </p>
               </div>
 

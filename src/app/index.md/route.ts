@@ -48,8 +48,9 @@ export function GET() {
     "",
     `- Support: ${COMPANY.MAIL_TO.replace("mailto:", "")}`,
     `- Founders: ${COMPANY.FOUNDERS_EMAIL}`,
-    `- [Discord](${COMPANY.DISCORD_URL})`,
-    `- [X](${COMPANY.X_URL})`,
+    `- [GitHub](${COMPANY.GITHUB_URL})`,
+    `- [Houdry Fabric](${COMPANY.GITHUB_FABRIC_URL})`,
+    `- [Houdry Agent](${COMPANY.GITHUB_AGENT_URL})`,
     "",
   ];
 

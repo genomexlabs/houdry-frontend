@@ -44,20 +44,22 @@ export default async function DocsPage({ params }: { params: Promise<{ slug?: st
     <main className="min-h-screen bg-background">
       <header>
         <div className="mx-auto max-w-7xl px-6 xl:pl-[18rem] 2xl:pl-[19rem]">
-          <div className="max-w-3xl pt-16 pb-10 md:pt-20 md:pb-12">
-            <p className="text-sm text-muted-foreground">Houdry Fabric and Houdry Agent</p>
+          <div className="max-w-4xl border-b border-border pt-16 pb-8 md:pt-20 md:pb-10">
+            <p className="font-mono text-[11px] tracking-[0.16em] text-[#d25611] uppercase">
+              Houdry docs
+            </p>
             <h1
               data-doc-title
-              className="mt-4 text-balance text-3xl font-medium tracking-[-0.5px] text-foreground md:text-4xl"
+              className="mt-3 text-balance text-3xl font-semibold tracking-[-0.03em] text-foreground md:text-[2.35rem]"
             >
               {doc.title}
             </h1>
             {doc.description ? (
-              <p data-doc-description className="mt-3 max-w-2xl text-pretty text-muted-foreground">
+              <p data-doc-description className="mt-3 max-w-2xl text-pretty text-[1.02rem] leading-7 text-muted-foreground">
                 {doc.description}
               </p>
             ) : (
-              <p data-doc-description className="mt-3 max-w-2xl text-pretty text-muted-foreground">
+              <p data-doc-description className="mt-3 max-w-2xl text-pretty text-[1.02rem] leading-7 text-muted-foreground">
                 Product docs for Houdry Fabric and Houdry Agent.
               </p>
             )}
@@ -75,7 +77,7 @@ export default async function DocsPage({ params }: { params: Promise<{ slug?: st
         <div className="flex gap-10">
           <article
             data-doc-content
-            className="prose prose-invert min-w-0 max-w-3xl flex-1 pt-10 pb-4 text-foreground prose-headings:text-balance prose-headings:font-medium prose-headings:tracking-[-0.5px] prose-headings:text-foreground prose-h1:mt-0 prose-h1:text-3xl prose-h1:mb-2 prose-h2:mt-10 prose-h2:text-2xl prose-h2:pb-0 prose-h3:mt-7 prose-h3:text-xl prose-p:text-pretty prose-p:text-muted-foreground prose-p:leading-relaxed prose-li:text-muted-foreground prose-ul:text-muted-foreground prose-ol:text-muted-foreground prose-blockquote:text-muted-foreground prose-strong:text-foreground prose-a:text-foreground prose-a:decoration-border prose-a:underline prose-a:underline-offset-4 hover:prose-a:text-foreground prose-code:break-words prose-code:text-foreground prose-code:before:content-none prose-code:after:content-none prose-pre:overflow-x-auto prose-pre:border prose-pre:border-border prose-pre:bg-muted/35 prose-hr:my-8 prose-hr:border-border prose-table:block prose-table:w-full prose-th:text-foreground prose-td:break-words prose-td:text-muted-foreground"
+            className="docs-prose prose prose-invert min-w-0 max-w-4xl flex-1 pt-8 pb-4 text-foreground prose-headings:text-balance prose-headings:font-semibold prose-headings:tracking-[-0.02em] prose-headings:text-foreground prose-h1:mt-0 prose-h1:text-3xl prose-h1:mb-2 prose-h2:mt-10 prose-h2:text-[1.35rem] prose-h2:pb-0 prose-h3:mt-7 prose-h3:text-lg prose-p:text-pretty prose-p:leading-7 prose-strong:text-foreground prose-a:text-foreground prose-a:decoration-border prose-a:underline prose-a:underline-offset-4 hover:prose-a:text-foreground prose-code:break-words prose-code:text-foreground prose-code:before:content-none prose-code:after:content-none prose-pre:m-0 prose-pre:overflow-x-hidden prose-pre:bg-transparent prose-pre:p-0 prose-pre:whitespace-pre-wrap prose-hr:my-8 prose-hr:border-border prose-table:block prose-table:w-full prose-th:text-foreground prose-td:break-words prose-td:text-muted-foreground"
           >
             <MDXRemote
               source={doc.content}

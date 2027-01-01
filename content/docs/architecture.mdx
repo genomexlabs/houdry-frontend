@@ -1,69 +1,62 @@
 ---
 title: Architecture
-description: Fabric on GPU workstations. Agent on the desk. HTTPS /v1 on the LAN.
+description: Agent on the desk, houdry serve as the control plane, gpu register on each GPU.
 ---
 
-Houdry splits **compute** from **the people using it**.
+Houdry keeps the people and the GPUs on separate processes.
 
 <ArchitectureSplit />
 
-## Two Fabric processes, plus the desktop app
+## What you run
 
-| What you run | Product | What it does |
+| Process | Where | Job |
 | --- | --- | --- |
-| `houdry serve` | Fabric | HTTPS API, dashboard, LAN announce, router. Default `0.0.0.0:8080`. |
-| `houdry gpu register` | Fabric | Stay READY, claim jobs, run Ollama. Same as `houdry node join`. |
-| Houdry Agent | Agent | Chat, sessions, knowledge, local tools. Calls `POST /v1/chat/completions`. |
+| `houdry serve` | Control plane | HTTPS API, dashboard, LAN announce, routing. Default `0.0.0.0:8080`. |
+| `houdry gpu register` | Each GPU host | Stay READY, claim jobs, run Ollama. Same as `houdry node join`. |
+| Houdry Agent | Desk | Chat, sessions, Knowledge, local tools. Calls `POST /v1/chat/completions`. |
 
-`houdry gpu join` is a one-shot inventory snapshot and does **not** run jobs.
+One machine can run `serve` and `register` together. Extra GPU machines only run `register`. Operators never talk to the GPU process.
 
-One machine can run `serve` and `register` together. Extra GPU boxes only run `register`. End users never talk to the GPU process.
+`houdry gpu join` is an inventory snapshot. It does not run jobs.
 
-## What a request does
+## Request path
 
 <RequestFlow />
 
-Analyze is a heuristic (keywords, length, images, tools), not a second LLM call. Scoring prefers a loaded, right-sized model on a READY node. Vision attachments go to a vision-capable model when one is available.
+Routing is a heuristic over keywords, length, images, and tools. It prefers a loaded model that fits the task, on a READY node. A drawing goes to a vision model when one is available.
 
-With no READY GPU node, the same `/v1` talks to **Ollama on the serve host** (live streaming, vision). When a GPU registers, that URL starts dispatching cluster jobs. You do not change the Agent URL.
+If no GPU is READY, the same `/v1` URL talks to Ollama on the serve host. When a GPU registers, that URL starts sending cluster jobs. Agent does not need a new URL.
 
 ## Agent settings
 
-| Setting | Typical value |
+| Setting | Value |
 | --- | --- |
-| Provider | **Houdry server URL** |
+| Provider | Houdry server URL |
 | Base URL | `https://HOST:8080/v1` |
-| Model | `auto` (fabric router) |
-| API key | `houdry` if `serve` was started with `--token` |
+| Model | `auto` |
+| API key | The `serve --token` value, if you set one |
 
-Same machine as Fabric: `https://127.0.0.1:8080/v1`. Browser dashboard is `https://HOST:8080/` (no `/v1`). Agent needs `/v1`.
+The dashboard is `https://HOST:8080/`. Agent needs `/v1`.
 
-Data directory:
-
-- Linux / macOS: `~/.houdry-agent` (`HERMES_HOME` overrides)
-- Windows: `%LOCALAPPDATA%\houdry-agent`
-
-Fabric state lives under `~/.houdry` (`HOUDRY_HOME` overrides). First `serve` writes `$HOUDRY_HOME/server/pki/root_ca.crt`. Generated files can be served from `/files/`.
-
-## Node and job states
-
-Nodes: JOINED (inventory only, not schedulable), READY, BUSY, DRAINING, OFFLINE (stale heartbeat).
-
-Jobs: queued, pending (assigned, waiting for claim), running, succeeded, failed.
+| Data | Location |
+| --- | --- |
+| Agent, Linux / macOS | `~/.houdry-agent` |
+| Agent, Windows | `%LOCALAPPDATA%\houdry-agent` |
+| Fabric | `~/.houdry`, or `HOUDRY_HOME` |
+| Local CA | `~/.houdry/server/pki/root_ca.crt` |
 
 ## Network
 
-- Fabric announces on the LAN (`_houdry._tcp` and UDP `41808`).
-- Agent and extra GPU nodes browse for that announce. Agent also probes `/.well-known/houdry.json` on ports 18080, 8090, and 8080.
-- Guest Wi-Fi that isolates clients blocks discovery. Paste a URL instead.
-- GPU node APIs use mTLS after `houdry node enroll create`. Chat `/v1` does not require a client cert.
-- There is no cloud LLM hop. Pull the WAN cable; chat against local models still works if Ollama and Fabric are up.
-- Do not bind `houdry serve` to the public internet.
+- `houdry serve` announces on the LAN with mDNS `_houdry._tcp` and UDP `41808`.
+- Agent also checks `/.well-known/houdry.json` on ports 18080, 8090, and 8080.
+- Guest Wi-Fi that isolates clients blocks discovery. Paste the URL instead.
+- GPU nodes use a client certificate after `houdry node enroll create`. Chat `/v1` does not.
+- Do not publish `houdry serve` on the public internet.
 
 ## Next
 
 <Cards>
-	<Card title="CLI" description="Every houdry command." href="/docs/cli" />
-	<Card title="Configuration" description="URLs, tokens, data dirs." href="/docs/configuration" />
-	<Card title="Platforms" description="What runs where." href="/docs/platforms" />
+	<Card title="CLI" description="houdry commands." href="/docs/cli" />
+	<Card title="Configuration" description="URLs, tokens, and data directories." href="/docs/configuration" />
+	<Card title="Platforms" description="What runs on each OS." href="/docs/platforms" />
 </Cards>

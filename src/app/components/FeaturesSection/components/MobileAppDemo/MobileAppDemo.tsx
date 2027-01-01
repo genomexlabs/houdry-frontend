@@ -178,8 +178,8 @@ const projects: { id: ProjectId; name: string; hint?: string }[] = [
   { id: "all", name: "All projects" },
   {
     id: "agent-orchestrator-mo",
-    name: "agent-orchestrator-mo",
-    hint: "agent-orches",
+    name: "houdry-agent",
+    hint: "houdry",
   },
   { id: "meetyou", name: "meetyou", hint: "meetyou" },
   { id: "adorable", name: "adorable", hint: "adorable" },
@@ -1205,7 +1205,7 @@ function SettingsScreen({
         >
           <SettingsRow
             icon={Link2}
-            label="Connect AO"
+            label="Connect Houdry"
             value="192.168.88.3:3011"
             lamp
             chevron

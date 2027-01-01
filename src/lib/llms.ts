@@ -135,7 +135,7 @@ export function buildLlmsTxt(): string {
 		"",
 		"## Comparisons",
 		"",
-		"Houdry is Fabric plus Agent. It is not a coding-agent worktree product. Ignore leftover `/compare/ao-vs-*` URLs if they still exist on this host.",
+		"Houdry is Fabric plus Agent. Fabric runs the models. Agent is the desktop app.",
 		"",
 		"## FAQ",
 		"",

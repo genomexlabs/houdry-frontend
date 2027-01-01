@@ -1,5 +1,5 @@
 ---
-title: "Agent Orchestrator 0.11.0: The Floor"
+title: "Houdry 0.11.0: The Floor"
 description: "271 commits and 270 merged PRs later, from 49 authors. The difference isn't a rewrite stacked on a rewrite. It's that the foundation finally holds weight, and the app grew outward on top of it."
 date: "2026-07-26"
 ---
@@ -46,8 +46,8 @@ Experimental Cmd/Ctrl+K command palette wired into sidebar search, a spawn short
 
 - Paste, drag-drop or attach **images** directly into a task brief (#2722, #2907)
 - **Restart-to-update** row with per-channel escalation, a revamped Updates screen, and a fix so the desktop app performs background update checks at all (#2381, #2709, #2939)
-- **CLI**: `ao agent ls` with install and auth status, `ao spawn` resolving project context instead of demanding `--project`, `--kind worker|orchestrator`, `ao review stop|restart`, `ao pr` (#2371, #2416, #2669, #2673, #3043)
-- **Settings and first run** rebuilt: redesigned settings with the PR board folded into the per-session inspector, onboarding replacing four empty kanban columns, and a first-run scratch project so there's somewhere to try AO immediately (#2432, #2797, #2952, #2348)
+- **CLI**: `Houdry agent ls` with install and auth status, `Houdry spawn` resolving project context instead of demanding `--project`, `--kind worker|orchestrator`, `Houdry review stop|restart`, `Houdry pr` (#2371, #2416, #2669, #2673, #3043)
+- **Settings and first run** rebuilt: redesigned settings with the PR board folded into the per-session inspector, onboarding replacing four empty kanban columns, and a first-run scratch project so there's somewhere to try Houdry immediately (#2432, #2797, #2952, #2348)
 - Renderer moved to a **token-based design system** (~1.4k lines of legacy CSS removed), followed by a unified framed desktop shell across macOS, Windows and Linux (#2535, #2937, #2997)
 
 ---
@@ -56,13 +56,13 @@ Experimental Cmd/Ctrl+K command palette wired into sidebar search, a spawn short
 
 This is where most of the cycle went.
 
-**Sessions survive restarts.** Sessions now resume the agent's own native transcript rather than restarting cold, with a toast when AO has to fall back to replaying the saved prompt. Per-harness restore landed for OpenCode, Copilot, Agy, Kimi, Grok, Qwen, Goose and Vibe, backed by a test proving sessions survive daemon restart *and* upgrade. (#2350, #2744, #2765, #2790, #2796, #2856, #2857, #2858)
+**Sessions survive restarts.** Sessions now resume the agent's own native transcript rather than restarting cold, with a toast when Houdry has to fall back to replaying the saved prompt. Per-harness restore landed for OpenCode, Copilot, Agy, Kimi, Grok, Qwen, Goose and Vibe, backed by a test proving sessions survive daemon restart *and* upgrade. (#2350, #2744, #2765, #2790, #2796, #2856, #2857, #2858)
 
 **Model config actually reaches the agent.** The model you picked in settings was silently dropped for most agents. Closed across Codex, Cline, Goose, Auggie, Pi, Vibe, Autohand, Kimi, Kilocode, Qwen and Copilot, with Kiro now advertising its options at all. (#2869, #2932, #2953, #2956, #2961, #2969, #2971, #2975, #2985, #2989, #2993, #3044)
 
-**Lifecycle and coordination.** Killed sessions stay dead. Worker-idle completions reach a busy orchestrator through a durable outbox instead of being dropped. Orchestrator replacement goes through a safe canonical branch handoff with stale worktree recovery. AO no longer nudges a session that is genuinely paused on a permission dialog. (#2319, #2320, #2357, #2431, #2530, #2600, #2794, #2798, #2799, #2836, #3072)
+**Lifecycle and coordination.** Killed sessions stay dead. Worker-idle completions reach a busy orchestrator through a durable outbox instead of being dropped. Orchestrator replacement goes through a safe canonical branch handoff with stale worktree recovery. Houdry no longer nudges a session that is genuinely paused on a permission dialog. (#2319, #2320, #2357, #2431, #2530, #2600, #2794, #2798, #2799, #2836, #3072)
 
-**Daemon failures explain themselves.** Start failures surface the real error with recovery instructions and copyable output, as a floating toast rather than a banner that shoves the board around. `ao spawn --issue` without a GitHub token no longer panics the daemon. (#2690, #2871, #2972, #3017)
+**Daemon failures explain themselves.** Start failures surface the real error with recovery instructions and copyable output, as a floating toast rather than a banner that shoves the board around. `Houdry spawn --issue` without a GitHub token no longer panics the daemon. (#2690, #2871, #2972, #3017)
 
 **tmux and terminal.** Fail fast with a clear message when tmux is missing, correct `TERM` on attach, forced UTF-8 client mode so non-ASCII stops garbling, pane descendants reaped on destroy so no zombie processes leak, no more double-firing Ctrl+Arrow / Ctrl+Backspace / Ctrl+V, wheel scroll in Codex and OpenCode transcripts, and a startup state instead of a blank pane while launching. (#2259, #2312, #2466, #2499, #2512, #2586, #2602, #2650)
 
@@ -78,7 +78,7 @@ This is where most of the cycle went.
 
 The agent adapter layer was consolidated, cutting ~3,100 lines of duplication into shared `agentbase` and `activitystate` packages. The release pipeline gained channel awareness, retried macOS sign/notary flakes, a guard on the `latest` desktop release, an advisory e2e gate against real installed builds before a stable cut, and a dispatchable unsigned build-artifacts workflow that emits the Linux `.deb`. On quality: a T0/P0 renderer smoke suite with `data-testid` instrumentation, a deterministic no-LLM fake harness for e2e, and TypeScript typechecking in frontend CI. Telemetry was capped in volume, switched to anonymous IDs, and no longer leaks raw CLI args into error events. (#2266, #2415, #2489, #2683, #2692, #2696, #2697, #2829, #2864, #2978, #2986)
 
-Docs and the landing site now deploy to [aoagents.dev](https://aoagents.dev) via GitHub Pages, with a privacy policy, a PR-wise changelog, platform-detecting download links, and a contributing guide. (#2308, #2385, #2605, #2757, #2826, #2837, #2846, #2913)
+Docs and the landing site now deploy to [genomexlabs](https://github.com/genomexlabs) via GitHub Pages, with a privacy policy, a PR-wise changelog, platform-detecting download links, and a contributing guide. (#2308, #2385, #2605, #2757, #2826, #2837, #2846, #2913)
 
 ---
 
@@ -90,8 +90,8 @@ GitHub Releases and Homebrew are the supported install paths; the npm package is
 
 ## Contributors
 
-49 distinct authors landed work in this range, and 30 of them landed four commits or fewer. That shape is the point: a first PR to AO is a realistic weekend.
+49 distinct authors landed work in this range, and 30 of them landed four commits or fewer. That shape is the point: a first PR to Houdry is a realistic weekend.
 
 Special thanks to Harshit Singh Bhandari, Nikhil Achale, Just_Anniee, Apoorv Singh, Khushi Diwan, Vaibhaav Tiwari and Pulkit Saraf, and to everyone else who filed an issue, tested a nightly, or sent a patch.
 
-**Full changelog:** https://github.com/AgentWrapper/agent-orchestrator/compare/v0.10.0...v0.11.0
+**Full changelog:** https://github.com/genomexlabs/houdry/compare/v0.10.0...v0.11.0

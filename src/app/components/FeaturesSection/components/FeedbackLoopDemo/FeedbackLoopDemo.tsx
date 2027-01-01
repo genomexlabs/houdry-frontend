@@ -847,7 +847,7 @@ function ReviewsSection() {
 	return (
 		<div className="flex flex-col gap-1.5">
 			<div className="flex items-center justify-between">
-				<span className="text-[9px] font-medium text-[var(--preview-foreground)]">AO Code Review</span>
+				<span className="text-[9px] font-medium text-[var(--preview-foreground)]">Houdry review</span>
 				<span
 					className="inline-flex h-[18px] items-center rounded-md px-1.5 text-[8px] font-medium text-[var(--preview-muted-foreground)]"
 					style={{ background: "var(--preview-input)" }}

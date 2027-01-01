@@ -1,93 +1,84 @@
 ---
 title: Quickstart
-description: Bring up Fabric, connect Agent, and run the first on-prem task.
+description: Start Fabric, connect Agent, and run one on-prem task.
 ---
 
-This is the smallest useful loop: one GPU workstation, one desk, one prompt.
-
-<Callout type="info" title="Before you start">
-	Fabric is installed on the GPU machine. Agent is installed on the desk. Ollama is running on the GPU host with at least one model pulled. See [Installation](/docs/installation).
-</Callout>
+Use this after [Installation](/docs/installation). You need Fabric on the GPU machine, Agent on the desk, and Ollama running with at least one model.
 
 <Steps>
 <Step>
 
 ### Start the fabric
 
-On the GPU workstation, terminal 1:
+Terminal 1, on the machine that will be the control plane:
 
 ```bash
 houdry serve --listen 0.0.0.0:8080
 ```
 
-That is HTTPS. Cluster dashboard: `https://127.0.0.1:8080/`.
+Dashboard: `https://127.0.0.1:8080/`.
 
-Terminal 2 on that machine (or on a second GPU box):
+Terminal 2, on the GPU machine:
 
 ```bash
 houdry gpu detect
 houdry gpu register
 ```
 
-Leave `register` running. Same command as `houdry node join`. First join: run `houdry node enroll create` on the serve machine and use the `HDRY_…` token on the GPU host.
+Leave `register` running. On the first join, run `houdry node enroll create` on the serve machine and use the `HDRY_` token on the GPU host.
 
 </Step>
 <Step>
 
-### Connect Houdry Agent
+### Connect Agent
 
-Open Houdry Agent. Choose **Houdry server URL**.
+Open Houdry Agent and choose **Houdry server URL**.
 
-| Agent is on… | URL |
+| Agent is on | URL |
 | --- | --- |
 | The same machine as `houdry serve` | `https://127.0.0.1:8080/v1` |
 | Another machine on the LAN | `https://HOST:8080/v1` |
 
-`/v1` is required. Model: `auto`. Optional key: `houdry` if you passed `--token` to `serve`. On one control plane on Wi-Fi, the URL often fills in. Confirm with **Connect**.
+Keep `/v1`. Set the model to `auto`. If discovery finds one control plane, confirm the filled URL and click **Connect**.
 
 </Step>
 <Step>
 
-### Put your files in Knowledge
+### Add the files
 
-In Agent, open **Knowledge base**. Add the SOPs, inspection reports, and manuals this site is allowed to read.
-
-- Files stay on this computer. They are not uploaded to a public model host.
-- On each SOP, set **standing rules** (cite the SOP, do not invent procedure, stay on this network).
-
-Do not paste whole manuals into chat if they already live in Knowledge.
+Open **Knowledge base**. Add the SOPs, reports, and manuals this job is allowed to read. Set standing rules on each SOP, for example: cite the SOP, do not invent a procedure.
 
 </Step>
 <Step>
 
-### Run one real task
+### Run one task
 
-Start a **New session**. Keep the first prompt narrow:
+Start a new session and keep the prompt narrow:
 
 ```text
 Read 01_Inspection_Report_E204.pdf and the matching SOP.
 Draft an approval note. Quote every finding from the source. Do not invent values.
 ```
 
-The fabric routes the work (`model=auto`) to a READY GPU node. The answer comes back in Agent. Nothing is mailed out.
+Fabric routes the request to a READY GPU. The answer comes back in Agent.
 
 </Step>
 </Steps>
 
 ## If chat does not answer
 
-1. `houdry discover` on the GPU machine: is the control plane visible?
-2. `houdry gpu detect`: is a GPU listed?
-3. Is `houdry gpu register` still running (not exited)?
-4. Is Ollama up, with a model pulled?
-5. Is Agent pointed at `https://HOST:8080/v1`, not a public LLM URL, and not HTTP?
+1. `houdry discover` should list the control plane.
+2. `houdry gpu detect` should list a GPU.
+3. `houdry gpu register` should still be running.
+4. Ollama should be up, with a model pulled.
+5. Agent should use `https://HOST:8080/v1`, not HTTP and not a public model URL.
 
-More in [Troubleshooting](/docs/troubleshooting).
+More checks are in [Troubleshooting](/docs/troubleshooting).
 
 ## Next
 
 <Cards>
-	<Card title="Houdry Agent" description="Sessions, knowledge, and the desktop." href="/docs/dashboard" />
-	<Card title="Guides" description="More GPUs, SOPs, air-gap checks." href="/docs/guides" />
+	<Card title="Houdry Agent" description="Sessions, Knowledge, and the desktop." href="/docs/dashboard" />
+	<Card title="Guides" description="More GPUs, SOPs, and LAN checks." href="/docs/guides" />
 	<Card title="Architecture" description="How serve, register, and Agent fit." href="/docs/architecture" />
 </Cards>
