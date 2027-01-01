@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const SOP_VIDEO_SRC = "/videos/sop-grounding.mp4";
+const SOP_VIDEO_POSTER = "/videos/sop-grounding.jpg";
 
 export function HeroProductVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -39,11 +40,12 @@ export function HeroProductVideo() {
       <video
         ref={videoRef}
         src={SOP_VIDEO_SRC}
+        poster={SOP_VIDEO_POSTER}
         autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="auto"
         className="aspect-video h-auto w-full object-contain"
         aria-label="SOP manual answer grounding"
       />

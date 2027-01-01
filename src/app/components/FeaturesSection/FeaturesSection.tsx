@@ -19,7 +19,11 @@ export function FeaturesSection() {
 								className="grid grid-cols-1 items-center gap-8 sm:gap-10 xl:grid-cols-2 xl:gap-16"
 							>
 								<div className={textOnRight ? "xl:order-1" : "xl:order-2"}>
-									<LoopingClip src={feature.video} label={feature.title} />
+									<LoopingClip
+										src={feature.video}
+										poster={feature.poster}
+										label={feature.title}
+									/>
 								</div>
 								<div
 									className={`space-y-6 ${

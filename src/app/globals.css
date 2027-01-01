@@ -17,7 +17,7 @@ html .landing-install-command {
 	display: none;
 }
 
-html[data-landing-platform="mac"] .landing-install-command {
+html[data-landing-platform="linux"] .landing-install-command {
 	display: flex;
 	justify-content: center;
 }

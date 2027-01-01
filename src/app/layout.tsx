@@ -104,10 +104,7 @@ export default function RootLayout({
         <OrganizationJsonLd />
         <SoftwareApplicationJsonLd />
         <WebsiteJsonLd />
-        <link rel="preload" as="image" href="/optimized/feature.webp" type="image/webp" />
-        <link rel="preload" as="image" href="/optimized/feature2.webp" type="image/webp" />
-        <link rel="preload" as="image" href="/optimized/feature3.webp" type="image/webp" />
-        <link rel="preload" as="image" href="/optimized/feature4.webp" type="image/webp" />
+        <link rel="preload" as="image" href="/videos/sop-grounding.jpg" type="image/jpeg" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -115,8 +112,13 @@ export default function RootLayout({
                 var ua = navigator.userAgent || "";
                 var isMobile = /iphone|ipad|ipod|android|mobile|tablet/i.test(ua) ||
                   (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-                document.documentElement.dataset.landingPlatform =
-                  !isMobile && /mac os x|macintosh/i.test(ua) ? "mac" : "other";
+                var platform = "other";
+                if (!isMobile) {
+                  if (/mac os x|macintosh/i.test(ua)) platform = "mac";
+                  else if (/windows/i.test(ua)) platform = "windows";
+                  else if (/linux|x11/i.test(ua)) platform = "linux";
+                }
+                document.documentElement.dataset.landingPlatform = platform;
               })();
             `,
           }}

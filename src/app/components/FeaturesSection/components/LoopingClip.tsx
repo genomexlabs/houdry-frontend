@@ -2,10 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export function LoopingClip({ src, label }: { src: string; label: string }) {
+export function LoopingClip({
+  src,
+  poster,
+  label,
+}: {
+  src: string;
+  poster: string;
+  label: string;
+}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
+  const [activeSrc, setActiveSrc] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -22,17 +31,33 @@ export function LoopingClip({ src, label }: { src: string; label: string }) {
           video.pause();
           return;
         }
+        setActiveSrc(src);
         if (reduceMotion) return;
         void video.play().catch(() => {
           // Autoplay can be blocked until a gesture; muted loop still retries.
         });
       },
-      { threshold: 0.35 },
+      { rootMargin: "200px 0px", threshold: 0.2 },
     );
 
     io.observe(wrap);
     return () => io.disconnect();
-  }, []);
+  }, [src]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !activeSrc) return;
+    if (video.getAttribute("src") !== activeSrc) {
+      video.src = activeSrc;
+    }
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reduceMotion) return;
+    void video.play().catch(() => {
+      // Source may still be loading; the observer play retries on intersect.
+    });
+  }, [activeSrc]);
 
   const toggleMute = () => {
     const video = videoRef.current;
@@ -52,11 +77,11 @@ export function LoopingClip({ src, label }: { src: string; label: string }) {
     >
       <video
         ref={videoRef}
-        src={src}
+        poster={poster}
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         className="aspect-video h-auto w-full object-contain"
         aria-label={label}
       />
